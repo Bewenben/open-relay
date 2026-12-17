@@ -1,21 +1,29 @@
 name: Build Open-Relay IPA
 
 on:
-  workflow_dispatch: 
+  workflow_dispatch:
 
 jobs:
   build:
     name: Build unsigned IPA
-    runs-on: macos-latest
-    
+    runs-on: macos-14  # Use macOS 14 (Sonoma) with Xcode 15.4 for stability
+    timeout-minutes: 60
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup latest Xcode
+      - name: Setup Xcode 15.4
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: latest
+          xcode-version: '15.4'
+
+      - name: Resolve Swift Package Dependencies
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project "Open UI.xcodeproj" \
+            -scheme "Open UI" \
+            -derivedDataPath build
 
       - name: Build Xcode Project
         run: |
@@ -34,9 +42,10 @@ jobs:
           mkdir Payload
           mv build/Build/Products/Release-iphoneos/*.app Payload/
           zip -qr Open-Relay.ipa Payload
-          
+
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Open-Relay-IPA
           path: Open-Relay.ipa
+          retention-days: 7
