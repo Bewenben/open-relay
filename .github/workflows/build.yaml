@@ -6,7 +6,7 @@ on:
 jobs:
   build:
     name: Build unsigned IPA
-    runs-on: macos-latest   # project needs Xcode 26 / iOS 26 SDK; macos-14 runners are retired
+    runs-on: macos-13   # project needs Xcode 26 / iOS 26 SDK; macos-14 runners are retired
     timeout-minutes: 60
 
     steps:
@@ -16,7 +16,7 @@ jobs:
       - name: Setup latest Xcode
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: latest-stable
+          xcode-version: 16.2
 
       - name: Build Xcode Project
         run: |
