@@ -9,6 +9,10 @@ workflows:
       - name: Show available SDKs
         script: |
           xcodebuild -showsdks
+      - name: Install Metal Toolchain
+        script: |
+          xcodebuild -downloadComponent MetalToolchain
+          xcrun -f metal
       - name: Build Xcode project (unsigned)
         script: |
           set -o pipefail
