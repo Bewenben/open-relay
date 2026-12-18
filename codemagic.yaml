@@ -6,6 +6,9 @@ workflows:
     environment:
       xcode: latest
     scripts:
+      - name: Show available SDKs
+        script: |
+          xcodebuild -showsdks
       - name: Build Xcode project (unsigned)
         script: |
           set -o pipefail
@@ -13,7 +16,6 @@ workflows:
             -project "Open UI.xcodeproj" \
             -scheme "Open UI" \
             -configuration Release \
-            -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             -skipPackagePluginValidation \
