@@ -23,7 +23,7 @@ struct TerminalServer: Identifiable, Hashable, Sendable {
 
 // MARK: - Terminal Config
 
-/// Response from `GET /api/v1/terminals/{server_id}/api/config`.
+/// Response from `GET /api/v1/machines/{server_id}/api/config`.
 struct TerminalConfig: Sendable {
     let terminal: Bool
     let notebooks: Bool

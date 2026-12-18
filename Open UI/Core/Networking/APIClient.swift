@@ -3219,7 +3219,7 @@ final class APIClient: @unchecked Sendable {
 
     func listTerminalServers() async throws -> [TerminalServer] {
         do {
-            let (data, _) = try await network.requestRaw(path: "/api/v1/terminals/")
+            let (data, _) = try await network.requestRaw(path: "/api/v1/machines/")
             guard let array = try JSONSerialization.jsonObject(with: data) as? [[String: Any]] else {
                 return []
             }

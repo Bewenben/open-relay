@@ -162,7 +162,7 @@ extension APIClient {
                                     progress: @escaping @Sendable (Int64, Int64) -> Void) async throws -> DownloadedTerminalFile {
         guard network.conversationCacheScope == scope else { throw TerminalFileError.changedAccount }
         var request = try network.buildRequest(
-            path: "/api/v1/terminals/\(file.serverId)/files/view",
+            path: "/api/v1/machines/\(file.serverId)/files/view",
             queryItems: [URLQueryItem(name: "path", value: file.path)], timeout: 300
         )
         request.setValue("*/*", forHTTPHeaderField: "Accept")

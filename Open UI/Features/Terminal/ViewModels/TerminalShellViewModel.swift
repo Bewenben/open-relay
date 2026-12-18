@@ -6,8 +6,8 @@ import os.log
 /// Drives one interactive PTY session over the Open WebUI terminal WebSocket.
 ///
 /// Protocol (identical to the web `XTerminal` component):
-///   1. `POST /api/v1/terminals/{server}/api/terminals` (with `X-Session-Id`) → `{"id": …}`
-///   2. `WS   /api/v1/terminals/{server}/api/terminals/{id}`
+///   1. `POST /api/v1/machines/{server}/api/terminals` (with `X-Session-Id`) → `{"id": …}`
+///   2. `WS   /api/v1/machines/{server}/api/terminals/{id}`
 ///   3. first frame: `{"type":"auth","token":…,"chat_id":…}`
 ///   4. `{"type":"resize","cols":N,"rows":M}` whenever the view resizes
 ///   5. binary frames both ways; `{"type":"ping"}` every 25 s

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Open Terminal endpoints, proxied through `/api/v1/terminals/{server_id}/…`.
+/// Open Terminal endpoints, proxied through `/api/v1/machines/{server_id}/…`.
 ///
 /// Every call accepts an optional `sessionId` (the chat ID). It is forwarded as
 /// `X-Session-Id` — exactly like the web FileNav — so the backend resolves the
@@ -15,7 +15,7 @@ extension APIClient {
     }
 
     func terminalAPIPath(_ serverId: String, _ path: String) -> String {
-        "/api/v1/terminals/\(Self.encodeTerminalSegment(serverId))\(path)"
+        "/api/v1/machines/\(Self.encodeTerminalSegment(serverId))\(path)"
     }
 
     /// Builds an authenticated terminal request with the session header applied.
